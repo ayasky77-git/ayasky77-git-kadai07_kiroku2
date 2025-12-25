@@ -1,0 +1,365 @@
+/* 全ての要素に対して、widthの中にpaddingとborderを含める */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+/* 全体背景カラー */
+html{
+    background-color: #FBF9F1;
+}
+
+body{
+    width: 100%; 
+    /* PC表示時の最大の幅を設定 */
+    max-width: 450px; 
+    margin: 0 auto; 
+    min-height: 100vh;
+    background-color: #FBF9F1;
+    display: flex;
+    justify-content: flex-start;
+    flex-direction: column;
+    /* デバイスのデフォルト明朝体を消す処理 */
+    font-family: 'Noto Sans JP', 
+                 'Hiragino Sans',
+                 'Hiragino Kaku Gothic ProN',
+                 'Meiryo',
+                 'Yu Gothic',
+                 sans-serif;
+}
+
+header{
+    width: 100%;
+    height: 72px;
+    max-width: 450px; 
+    margin: 0 auto;
+    padding: 10px 12px;
+    background-color: #CE5345;
+    display: flex;
+    align-items: center;
+    justify-content: right;
+    position: fixed; /* ヘッダーを画面に固定 */
+    top: 0;
+    left: 0;
+    right: 0;
+    /* 他のコンテンツより手前に表示 */
+    z-index: 999; 
+}
+
+#title{
+    /* 空きスペース分のばす */
+    flex-grow: 1;
+    color: #FBF9F1;
+    text-align: center;
+    font-size: 24px;
+}
+
+/* menuを広げるボタン */
+#menu:hover{
+    opacity: 0.5;
+    cursor: pointer;
+}
+
+#close{
+    display: none;
+}
+
+#close:hover{
+    opacity: 0.5;
+    cursor: pointer;
+}
+
+/* メニューリストの定義 */
+#menu_list{
+    width: 250px;
+    /* PC中央寄せの複雑な計算を削除し、スマホでは画面右端に固定 */
+    right: 0;    
+    left: auto; /* 左からの位置指定を無効化 */
+    margin: 0;
+    padding: 20px;
+    top: 72px; 
+    bottom: 24px; 
+    height: auto; 
+    position: fixed;
+    border: none;
+    background-color: #FBF9F1;
+    z-index: 10000;
+    box-shadow: -2px 0 2px 0 rgba(0, 0, 0, 0.25);
+} 
+
+@media (min-width: 475px) {
+    #menu_list {
+        /* bodyの右端位置 (50% + bodyの半幅 225px) にメニューリストの左端を合わせる */
+        right: calc(50% - 225px); 
+    }
+}
+
+/* メニューリストが開いているとき、#menuボタンを非表示にする */
+#menu_list:popover-open ~ #menu {
+    display: none;
+}
+
+/* メニューリストが開いているとき、#closeボタンを表示する */
+#menu_list:popover-open ~ #close {
+    display: block;
+}
+
+.midashi,.midashi_menu{
+    height: 48px;
+    display: flex;
+    align-items: center;
+}
+
+.midashi_menu{
+    margin: 12px 0px;
+}
+
+.midashi_menu:hover{
+    opacity: 0.5;
+    cursor: pointer;
+}
+
+.main{
+    flex: 1; /* 余った高さを全部使う */
+    padding-top: 72px;
+}
+
+section{
+    margin: 24px 12px;
+    width: auto;
+}
+
+#settei{
+    justify-content: center;
+}
+
+h3{
+    margin: 0 8px;
+    font-size: 24px;
+    font-weight: lighter;
+    color: 201F1F;
+}
+
+#introduction{
+    font-size: 16px;
+    color: 201F1F;
+    text-align: left;
+}
+
+#theme,#label,#memo,#label_option{
+    width: 100%;
+    height: 48px;
+    padding: 10px;
+    margin: 6px 0px;
+    border: 2px solid #A4A099;
+    border-radius: 12px;
+    font-size: 20px;
+}
+
+button{
+    width: 100%;
+    height: 48px;
+    margin: 6px 0px;
+    border: 2px solid #A4A099;
+    border-radius: 12px;
+    background-color: #74492B;
+    color: #FBF9F1;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* ラベルを追加できないとき */
+#label_add:disabled {
+    background: #ccc;
+    color: #666;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.label{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: fit-content;
+    height: 36px;
+    padding: 0px 5px;
+    margin: 5px 20px 5px 0px;
+    font-size: 16px;
+    color: #FBF9F1;
+    border-radius: 12px;
+}
+
+.label_name{
+    padding: 0px 5px;
+    margin: 0px;
+}
+
+.batu{
+    font-size: 26px;
+    padding: 0px 5px 5px 5px;
+    margin: 0px;
+}
+
+.label_all{
+    display: flex;
+    flex-wrap: wrap;
+}
+
+#next2,#clear{
+    margin-top: 60px;
+    justify-content: center;
+    cursor: pointer;
+}
+
+footer{
+    height: 24px;
+    background-color: #CE5345; 
+    font-size: 14px;
+    color: #FBF9F1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* main.htmlのcss */
+#tabs{
+    height: 100%;
+    background-color:#FBF9F1;
+    border: none;
+
+}
+
+/* タブ下の境界線（通常は灰色）を非表示にし、タブをコンテンツと一体化 */
+.ui-tabs .ui-tabs-panel {
+    padding: 0;
+    border-width: 0;
+    background: none;
+
+}
+
+/* タブバーの線の削除と Flexbox の調整 */
+.ui-tabs .ui-tabs-nav {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    width: 100%; 
+    height: 50px;
+    border: none;
+    background-color: #FBF9F1;
+
+}
+
+/* 非アクティブなタブの親要素 (li) の設定 */
+.ui-tabs .ui-tabs-nav li {
+    flex-grow: 1; 
+    text-align: center;
+    background-color: #E7E0D0; 
+    border: none;
+    margin-right: 0;
+    box-shadow: 0px -1px 0px 1px rgba(0, 0, 0, 0.25);
+}
+
+/* 非アクティブなタブの文字色 */
+.ui-tabs .ui-tabs-nav li a {
+    height: 100%;
+    width: 100%;
+    margin: 0px auto;
+    padding: 0;
+    color: #201F1F;
+    display: flex;
+    align-items: center; 
+    justify-content: center;
+}
+
+/* アクティブなタブ (きろく/グラフ) の親要素 (li.ui-tabs-active) の設定 */
+.ui-tabs .ui-tabs-nav .ui-tabs-active {
+    background-color: #FBF9F1 !important; 
+    /* アクティブなタブを前面に出すための設定 */
+    z-index: 2;
+}
+
+/* タブ下の境界線（通常は灰色）を非表示にし、タブをコンテンツと一体化 */
+.ui-tabs .ui-tabs-nav li.ui-tabs-active a {
+    /* アクティブタブのリンクをコンテンツエリアに近づける */
+    border-bottom: 5px solid #FBF9F1; 
+    padding-bottom: 0px; 
+}
+
+#kiroku{    
+    padding: 0 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#today,#memo_title{
+    color: #406199;
+    font-size: 24px;
+    font-weight: 900;
+    text-align: center;
+}
+
+#average_time_display{
+    margin-top: 24px;
+    color: #406199;
+    font-size: 24px;
+    font-weight: 900;
+    text-align: center;
+}
+
+#panel{
+    display: flex;
+    justify-content: center;
+}
+
+.panel_button{
+    margin: 0 36px;
+    cursor: pointer;
+}
+
+.panel_group{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+#reset{
+    margin: 10px auto;
+    display: inline-block;
+    border-bottom: 1px solid #406199;
+    font-size: 24px;
+    color: #406199;    
+    cursor: pointer;
+}
+
+#timertext{
+    margin: 10px auto;
+    text-align: center;
+    font-size: 84px;
+    color: #406199;    
+}
+
+/* グラフコンテナの設定 */
+#chart-container {
+    margin-top: 12px;
+    max-height: 300px;    
+    /* スクロールバーを表示 */
+    overflow-y: scroll; /* 縦方向のスクロールを有効にする */
+    overflow-x: hidden; /* 横方向のスクロールは無効にする (横棒グラフのため) */
+}
+
+#graph-wrapper{
+    width: 100%;
+    /* グラフが画面からはみ出た場合、スクロールできるようにする */
+    overflow-x: auto; 
+    overflow-y: auto;
+}
+
+#chart-container{
+    /* 棒の高さに応じてキャンバス自体が広がるよう、最小の高さを確保 */
+    min-height: 400px; 
+    /* デフォルトのキャンバスの幅は100%のまま */
+    width: 100%;
+}
